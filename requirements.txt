@@ -1,0 +1,9 @@
+# torch ayrica kurulur (ekran kartina uygun surum: https://pytorch.org/get-started/locally/)
+numpy>=1.26
+pandas>=2.1
+pyarrow>=14
+matplotlib>=3.8
+# veri seti betikleri icin
+astropy>=6.0
+requests>=2.31
+gaiaxpy

@@ -1,0 +1,9 @@
+epoch   0  egitim 0.214  dogrulama 0.173  (19 s)
+epoch  10  egitim -0.125  dogrulama -0.078  (34 s)
+epoch  20  egitim -0.082  dogrulama -0.039  (49 s)
+epoch  30  egitim -0.140  dogrulama -0.076  (63 s)
+epoch  40  egitim -0.137  dogrulama -0.102  (78 s)
+epoch  50  egitim -0.278  dogrulama -0.124  (92 s)
+epoch  60  egitim -0.224  dogrulama -0.137  (107 s)
+epoch  70  egitim -0.251  dogrulama -0.088  (121 s)
+erken durdurma 71
