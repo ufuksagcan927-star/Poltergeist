@@ -15,7 +15,7 @@
 LichSpec takes its names from the pulsar **Lich (PSR B1257+12)**, the first star found to host planets.
 **Poltergeist** is its middle planet, PSR B1257+12 b (0.36 AU, 66 days). Its siblings are
 [Phobetor](https://github.com/ufuksagcan927-star/Phobetor) (finds and classifies objects in images) and
-[Draugr](https://github.com/ufuksagcan927-star/Dragur) (explains the results in plain language).
+[Draugr](https://github.com/ufuksagcan927-star/Draugr) (explains the results in plain language).
 
 **Input:** a Gaia DR3 XP spectrum, 336–1020 nm in 2 nm steps (343 points), with its errors. Gaia measured one for
 about 220 million stars, so Poltergeist can be applied to all of them.
