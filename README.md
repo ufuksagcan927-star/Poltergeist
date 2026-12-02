@@ -93,7 +93,8 @@ expected for the spectral class. Running the trained model in the browser (ONNX,
 
 ## Trained model
 
-The trained model (`model.pt`, 6 MB) will be published as a release of this repository with its test results.
+Release [`v1`](https://github.com/ufuksagcan927-star/Poltergeist/releases/tag/v1): `poltergeist_v1.pt` (PyTorch, 6 MB),
+`poltergeist_v1.onnx` + `.json` (browser / onnxruntime; matches PyTorch to 4e-6) and the test table.
 
 ## Repository
 
