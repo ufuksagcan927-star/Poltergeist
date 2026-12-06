@@ -88,8 +88,11 @@ The bulk files are streamed, not stored: only the rows of GALAH stars are kept.
 
 ## On the LichSpec site
 
-The star card shows a preview: [M/H] turned into hydrogen / helium / metal mass fractions and the absorption lines
-expected for the spectral class. Running the trained model in the browser (ONNX, as Phobetor does) is next.
+Every star card with a Gaia XP spectrum runs **Poltergeist lite** in the browser (2 MB ONNX). The spectrum comes from
+the GAVO Data Center (`gdr3spec`, 400–800 nm in 10 nm steps), because ESA's archive does not answer browser requests.
+Lite is distilled from v1 for that 41-point spectrum and reproduces it to 45 K in T<sub>eff</sub> and 0.09 dex in
+[Fe/H] on a sky region it never saw; see [`lite/`](lite/README.md). Its output is written to the card's `pg` field,
+which Draugr reads.
 
 ## Trained model
 
