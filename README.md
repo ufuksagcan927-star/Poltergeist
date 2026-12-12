@@ -86,6 +86,23 @@ python train.py --data <out> --out runs/v1   # about 2 minutes on a laptop GPU (
 
 The bulk files are streamed, not stored: only the rows of GALAH stars are kept.
 
+### v2 dataset (GALAH DR4 + APOGEE DR17)
+
+`data/poltergeist_v2_veri.py` adds APOGEE DR17 labels and widens the sky coverage: 221,397 stars (240,064 label rows,
+17,645 stars measured by both surveys) from 77 Gaia XP files, chosen by labelled-star density. The split is still by
+sky region, and v1's 16 regions keep their v1 split, so v1's test stars stay in the test set.
+
+```
+python data/poltergeist_v2_veri.py etiket <out> --galah galah_dr4_allstar_240705.fits --apogee allStarLite-dr17-synspec_rev1.fits
+python data/poltergeist_v2_veri.py plan   <out> --hedef 250000 --v1-plan xp_dosya_plani.csv
+python data/poltergeist_v2_veri.py indir  <out> --paralel 4     # ~110 GB downloaded, ~35 min at 60 MB/s; ~5.6 GB kept
+python data/poltergeist_v2_veri.py bitir  <out>
+```
+
+Output has the v1 layout plus a `kaynak` column (`galah` / `apogee`); elements a survey does not measure are NaN.
+APOGEE adds [S/Fe]. On the shared stars APOGEE − GALAH is −24 K in T<sub>eff</sub> (scatter 64 K) and +0.006 in [Fe/H]
+(scatter 0.05), so the training code learns a per-survey offset.
+
 ## On the LichSpec site
 
 The star card shows a preview: [M/H] turned into hydrogen / helium / metal mass fractions and the absorption lines
@@ -109,7 +126,7 @@ docs/         figures
 
 ## Data and credits
 
-Gaia DR3 XP spectra: ESA/Gaia/DPAC (CC BY-SA 3.0 IGO; De Angeli et al. 2023, Montegriffo et al. 2023), sampled with GaiaXPy. GALAH DR4: Buder et al. 2025, the GALAH
+APOGEE DR17: Abdurro'uf et al. 2022, SDSS-IV. Gaia DR3 XP spectra: ESA/Gaia/DPAC (CC BY-SA 3.0 IGO; De Angeli et al. 2023, Montegriffo et al. 2023), sampled with GaiaXPy. GALAH DR4: Buder et al. 2025, the GALAH
 collaboration (AAO/AAT).
 
 ---
