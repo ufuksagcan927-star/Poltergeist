@@ -7,3 +7,6 @@ matplotlib>=3.8
 astropy>=6.0
 requests>=2.31
 gaiaxpy
+# ONNX disa aktarimi icin
+onnx
+onnxruntime

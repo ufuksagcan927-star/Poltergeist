@@ -86,6 +86,23 @@ python train.py --data <out> --out runs/v1   # about 2 minutes on a laptop GPU (
 
 The bulk files are streamed, not stored: only the rows of GALAH stars are kept.
 
+## v2 training (in progress)
+
+`train_v2.py` trains the next version on the same data format: a deeper residual 1-D CNN with channel attention
+(`model.NetV2`, 6–16 M parameters), several label sources at once (GALAH, APOGEE: a `kaynak` column, with a learned
+offset per source; predictions are on the GALAH scale), label errors folded into the loss, noise augmentation drawn
+from each star's own `flux_error`, an ensemble of networks (`--tohum 0 1 2`), bf16 on L4/A100, and a checkpoint every
+epoch so a dropped Colab session resumes where it stopped. It writes the same test table (plus predicted σ and a
+calibration column `z_sacilma`), `model.pt` for `predict.py` and `poltergeist_v2.onnx` for the site.
+
+```
+python train_v2.py --data <out> --out runs/v2 --tohum 0 1 2 --genislik 96
+python export_onnx.py runs/v2/model.pt          # also done at the end of training
+python data/sahte_veri.py /tmp/fake 6000        # fake data to try the code before the real data is ready
+```
+
+Colab / Kaggle: [`notebooks/poltergeist_v2_egitim.ipynb`](notebooks/poltergeist_v2_egitim.ipynb).
+
 ## On the LichSpec site
 
 The star card shows a preview: [M/H] turned into hydrogen / helium / metal mass fractions and the absorption lines
@@ -99,8 +116,11 @@ Release [`v1`](https://github.com/ufuksagcan927-star/Poltergeist/releases/tag/v1
 ## Repository
 
 ```
-model.py      network
-train.py      training and test report
+model.py      networks (v1 Net, v2 NetV2)
+train.py      v1 training and test report
+train_v2.py   v2 training (ensemble, several label sources, resume)
+export_onnx.py  v2 model.pt -> ONNX
+notebooks/    Colab / Kaggle notebook for v2
 predict.py    predictions for new spectra
 data/         dataset builders (Gaia DR3 XP bulk files + GALAH DR4)
 results/      test table and training log

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Egitilmis Poltergeist modeliyle Gaia XP spektrumlarindan Teff, logg, [Fe/H] ve [X/Fe] tahmini.
+"""Egitilmis Poltergeist modeliyle (v1 veya v2) Gaia XP spektrumlarindan Teff, logg, [Fe/H] ve [X/Fe] tahmini.
 
     python predict.py --model model.pt --spectra spektrum.parquet --out tahmin.csv
 
@@ -13,15 +13,19 @@ import numpy as np
 import pandas as pd
 import torch
 
-from model import Net
+from model import build
 
 
 def load(path, device="cpu"):
+    """v1 (tek ag) ve v2 (bir veya daha fazla ag, 'states') dosyalarini okur."""
     s = torch.load(path, map_location=device, weights_only=False)
-    net = Net(len(s["targets"])).to(device)
-    net.load_state_dict(s["state"])
-    net.eval()
-    return net, s
+    nets = []
+    for st in s.get("states") or [s["state"]]:
+        net = build(s).to(device)
+        net.load_state_dict(st)
+        net.eval()
+        nets.append(net)
+    return (nets[0] if len(nets) == 1 else nets), s
 
 
 def features(flux, err, s):
@@ -38,11 +42,16 @@ def features(flux, err, s):
 def predict(net, s, flux, err, device="cpu"):
     X = torch.tensor(features(flux, err, s), device=device)
     mu, sd = np.asarray(s["mu"], np.float32), np.asarray(s["sd"], np.float32)
+    nets = net if isinstance(net, list) else [net]
     means, sigmas = [], []
     for i in range(0, len(X), 2048):
-        m, lv = net(X[i:i + 2048])
-        means.append(m.cpu().numpy() * sd + mu)
-        sigmas.append(np.exp(0.5 * lv.cpu().numpy()) * sd)
+        ms, vs = [], []
+        for n in nets:  # ensemble: ortalamalarin ortalamasi; varyans = ortalama varyans + ortalamalarin dagilimi
+            m, lv = n(X[i:i + 2048])
+            ms.append(m.float().cpu().numpy()), vs.append(np.exp(lv.float().cpu().numpy()))
+        ms, vs = np.stack(ms), np.stack(vs)
+        means.append(ms.mean(0) * sd + mu)
+        sigmas.append(np.sqrt(vs.mean(0) + ms.var(0)) * sd)
     return np.concatenate(means), np.concatenate(sigmas)
 
 
